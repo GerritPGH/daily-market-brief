@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Market Brief · 11 December 2026</title>
+<style>
+
+:root{
+  color-scheme: light;
+  --surface:#fcfcfb; --page:#f9f9f7; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,0.10);
+  --up:#006300; --down:#d03b3b; --warn:#b97a00; --good:#0ca30c;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s7:#4a3aa7;
+  --chipbg:#f0efec; --accent:#0f4c5c;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --surface:#1a1a19; --page:#0d0d0d; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+    --up:#0ca30c; --down:#e66767; --warn:#fab219; --good:#0ca30c;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s7:#9085e9;
+    --chipbg:#262624; --accent:#7fc4d8;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;font-size:15.5px}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+a{color:var(--s1);text-decoration:none}
+a:hover{text-decoration:underline}
+header.masthead{border-bottom:3px double var(--axis);padding:18px 0 14px;margin-bottom:22px}
+.mast-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;letter-spacing:.5px}
+.mast-date{color:var(--ink2);font-size:14px}
+.mast-sub{color:var(--muted);font-size:12.5px;margin-top:4px;text-transform:uppercase;letter-spacing:1.2px}
+h2{font-family:Georgia,serif;font-size:21px;margin:34px 0 6px;padding-top:10px;border-top:1px solid var(--grid)}
+h2 .kicker{display:block;font-family:system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.sectionlede{color:var(--ink2);font-size:13.5px;margin-bottom:14px}
+.lede{font-size:17px;line-height:1.65;font-family:Georgia,serif}
+.lede b{font-weight:700}
+.world{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.wcard{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.wcard h3{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tone{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chipbg)}
+.tone.on{color:var(--up)} .tone.off{color:var(--down)} .tone.mix{color:var(--warn)}
+.wcard p{font-size:13px;color:var(--ink2)}
+.wcard .wnum{font-size:12.5px;margin-top:7px;color:var(--muted)}
+table.dash{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:13.5px}
+.dash th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--grid);font-weight:600}
+.dash td{padding:6px 10px;border-bottom:1px solid var(--grid);vertical-align:middle}
+.dash tr:last-child td{border-bottom:none}
+.dash td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.dash .grp td{background:var(--chipbg);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink2);padding:5px 10px}
+.chg{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.chg.up{color:var(--up)} .chg.dn{color:var(--down)} .chg.na{color:var(--muted);font-weight:400}
+.asof{color:var(--muted);font-size:11.5px}
+.spark{width:110px;height:26px;display:block}
+.sparkna{color:var(--muted);font-size:10.5px;white-space:nowrap}
+.tblscroll{overflow-x:auto;border-radius:10px}
+.note{color:var(--muted);font-size:12px;margin-top:6px}
+.chain{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.chain h3{font-family:Georgia,serif;font-size:17px;margin-bottom:10px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-bottom:12px}
+.node{flex:1 1 190px;min-width:170px;background:var(--chipbg);border-radius:8px;padding:9px 11px;font-size:12.8px;line-height:1.45;color:var(--ink)}
+.node .nlab{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:3px}
+.node.spk{border-left:3px solid var(--s2)}
+.node.o1{border-left:3px solid var(--s1)}
+.node.o2{border-left:3px solid var(--s3)}
+.node.o3{border-left:3px solid var(--s7)}
+.arrow{align-self:center;color:var(--axis);font-size:16px}
+.chainmeta{display:grid;gap:6px;font-size:13px;color:var(--ink2)}
+.chainmeta b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.trip{background:var(--chipbg);border-radius:8px;padding:8px 10px}
+.conf{white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--accent);margin-right:3px;vertical-align:middle}
+.dot.f{background:var(--accent)}
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabbar button{background:var(--chipbg);color:var(--ink2);border:1px solid var(--border);border-radius:99px;padding:6px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.tabbar button.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabpane{display:none}
+.tabpane.act{display:block}
+.story{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;margin-bottom:9px}
+.story h4{font-size:14.5px;margin-bottom:2px}
+.story .src{color:var(--muted);font-size:12px}
+.story p{font-size:13px;color:var(--ink2);margin-top:4px}
+.story p b{color:var(--ink)}
+.radar{display:grid;gap:10px}
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px}
+.rcard h3{font-size:15px;margin-bottom:4px}
+.rcard .rmeta{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.rcard p{font-size:13px;color:var(--ink2);margin-bottom:4px}
+.rcard p b{color:var(--ink);font-weight:600}
+.lcard{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px;margin-bottom:9px}
+.lcard h3{font-size:15.5px;font-family:Georgia,serif;margin-bottom:4px}
+.lcard .def{font-size:13.5px;color:var(--ink2)}
+.lcard .desk{font-size:13.5px;margin-top:6px;font-style:italic}
+.lcard .why{font-size:12.5px;color:var(--muted);margin-top:5px}
+.recap{background:var(--chipbg);border-radius:10px;padding:11px 14px;font-size:13px;color:var(--ink2)}
+.read{margin-bottom:12px}
+.read p{font-size:13px;color:var(--ink2)}
+.cal{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.cal .crow{display:flex;gap:12px;padding:9px 14px;border-bottom:1px solid var(--grid);font-size:13.5px}
+.cal .crow:last-child{border-bottom:none}
+.cal .cwhen{flex:0 0 118px;font-weight:600;font-size:12.5px;color:var(--accent)}
+.cal .crow p{color:var(--ink2)}
+footer{margin-top:40px;border-top:3px double var(--axis);padding-top:16px;font-size:12.5px;color:var(--ink2)}
+footer h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:12px 0 4px}
+footer ul{margin-left:18px}
+footer li{margin-bottom:4px}
+.op{color:var(--warn);font-size:11px;font-weight:600}
+@media(max-width:640px){ .flow{flex-direction:column} .arrow{transform:rotate(90deg);align-self:flex-start;margin-left:12px} }
+.listen{display:none;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0 4px}
+.listen.ready{display:flex}
+.lbtn{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.lbtn svg{width:18px;height:18px;fill:currentColor}
+.lmain{flex:1 1 auto;min-width:0}
+.ltitle{font-size:13px;font-weight:600;margin-bottom:1px}
+.lmeta{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lbar{margin-top:6px;height:5px;border-radius:99px;background:var(--chipbg);cursor:pointer;position:relative}
+.lfill{height:100%;width:0%;border-radius:99px;background:var(--accent)}
+.lspeed{flex:0 0 auto;background:var(--chipbg);color:var(--ink2);border:1px solid var(--border);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mast-top">
+    <h1>Daily Market Brief</h1>
+    <div class="mast-date">Friday, 11 December 2026 &middot; Edition No. 78</div>
+  </div>
+  <div class="mast-sub">Asia &middot; United Kingdom &middot; South Africa &middot; United States &nbsp;|&nbsp; Prepared for Gerrit Heyneke</div>
+
+  <div class="listen" id="listen">
+    <button class="lbtn" id="lbtn" aria-label="Listen to this brief">
+      <svg id="lico-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="lico-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <div class="lmain">
+      <div class="ltitle">Listen to this brief</div>
+      <div class="lmeta" id="lmeta">Read by Emma &middot; &mdash;</div>
+      <div class="lbar" id="lbar"><div class="lfill" id="lfill"></div></div>
+    </div>
+    <button class="lspeed" id="lspeed" aria-label="Playback speed">1&times;</button>
+    <audio id="laudio" preload="metadata" src="brief-2026-12-11.mp3"></audio>
+  </div>
+
+</header>
+<section>
+  <h2><span class="kicker">Section 1</span>What matters today</h2>
+  <p class="lede">A hawkish Fed met an AI funding scare, and the market sold first. <b>The S&amp;P 500 fell 2.91% to 7,046.57, the Nasdaq 100 3.25% and the Dow 3.13%; the VIX jumped to 27.06</b> (Google Finance). November CPI ran at 3.7% a year (FT). Big US banks entered a bear market on the day regulators eased their capital rules (Bloomberg). Nvidia fell 5.46% as Huang said it will keep ownership of systems sold to regional clouds (Bloomberg). Nscale paused an Anthropic data centre and Blue Owl shelved a $25bn data-centre sale (Bloomberg). <b>Asia followed this morning: the KOSPI fell 5.36% and the Nikkei 3.76%</b> (Google Finance). Havens did not help: gold fell 2.80%, silver 5.77% and bitcoin 6.37% on the day (Sharenet), with the dollar at a 21-month high (WSJ). Treasuries rallied; the 10-year was 4.891% at 05:30 (FT). Israel has a new prime minister in Eisenkot. The US government runs out of money at midnight.</p>
+</section>
+
+<section>
+  <h2><span class="kicker">Section 2</span>World at a glance</h2>
+  <p class="sectionlede">One line per market, and the tone the tape is setting this morning.</p>
+  <div class="world">
+    <div class="wcard">
+      <h3>Asia <span class="tone off">AI liquidation, sidecar in Seoul</span></h3>
+      <p>On Friday the KOSPI fell 5.36% to 5,064.32 and the Nikkei 3.76% to 57,564.61; SK Hynix fell 8.12% and Samsung 5.89% (Google Finance). Seoul paused program selling minutes after the open, and foreigners sold for a sixth day (JoongAng). The HKMA raised its base rate 25bp (Bloomberg).</p>
+      <div class="wnum">Nikkei 59,814 <span class="chg up">+0.77%</span> &middot; HSI 22,424 <span class="chg dn">&minus;0.08%</span> &middot; KOSPI 5,351 <span class="chg up">+1.71%</span></div>
+    </div>
+    <div class="wcard">
+      <h3>United Kingdom <span class="tone off">Flat growth, weak sterling</span></h3>
+      <p>The FTSE 100 fell 0.92% to 10,877.32 and was down 1.72% at 08:52 GMT today (Google Finance). October GDP was flat, with three-month growth of 0.6% (ONS via MLQ). Sterling was $1.2901 at 05:30 (FT). Ministers plan higher tariffs on Chinese electric cars (FT).</p>
+      <div class="wnum">FTSE 100 10,877 <span class="chg dn">&minus;0.92%</span> &middot; 10y 5.105% <span class="chg dn">&minus;1.2bp</span> &middot; GBP/USD 1.3013 <span class="chg dn">&minus;0.26%</span></div>
+    </div>
+    <div class="wcard">
+      <h3>South Africa <span class="tone off">Metals slide hits miners</span></h3>
+      <p>The All Share fell 1.51% to 109,491; Resources lost 2.95%, Implats 5.28% and Sibanye 5.23% (Sharenet). The rand was 17.5851 late, against a 17.4205 fix (Sharenet; ECB). The FT reports an offer of up to $31bn of US LNG purchases; Business Day says gas-to-power slips to 2032.</p>
+      <div class="wnum">ALSI 109,491 <span class="chg dn">&minus;1.51%</span> &middot; USD/ZAR 17.4205 <span class="chg dn">+0.12%</span> &middot; SA 10y 8.71% <span class="chg up">&minus;1.0bp</span></div>
+    </div>
+    <div class="wcard">
+      <h3>United States <span class="tone off">Sell first, ask later</span></h3>
+      <p>The S&amp;P 500 fell 2.91% and the VIX rose to 27.06 (Google Finance). CPI was 3.7% a year (FT). The KBW Bank Index closed in a bear market (Bloomberg). Nvidia fell 5.46%. Funding lapses at midnight unless the Senate passes the House stopgap (Washington Times).</p>
+      <div class="wnum">S&amp;P 7,047 <span class="chg dn">&minus;2.91%</span> &middot; NDX 25,980 <span class="chg dn">&minus;3.25%</span> &middot; VIX 27.06 <span class="chg dn">+30.54%</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="kicker">Section 3</span>Dashboard</h2>
+  <p class="sectionlede">Every level dated and sourced. Sparklines are 30 days of this project&rsquo;s own rolling history file; a row draws one only once it has at least six points.</p>
+  <div class="tblscroll">
+    <table class="dash">
+      <thead><tr><th>Instrument</th><th style="text-align:right">Level</th><th style="text-align:right">1-day</th><th>30-day</th><th>As at / source</th></tr></thead>
+      <tbody id="dashbody"></tbody>
+    </table>
+  </div>
+  <p class="note">Levels are Thursday 10 December closes unless marked; 1-day changes are against Wednesday&rsquo;s stored row. <b>This morning (11 December, 05:30 GMT, FT panel)</b>: Nikkei 57,838 (&minus;3.30%), Hang Seng 22,222, Brent 87.82 (&minus;2.62%), Comex gold 3,650.70, US 10-year 4.891%, sterling $1.2901. ECB fixes predate the US CPI release. The Fed&rsquo;s target is 4.00&ndash;4.25%; the effective rate shown is the 9 December print. CappNotes did not load.</p>
+</section>
+<section>
+  <h2><span class="kicker">Section 4</span>Connections Engine</h2>
+  <p class="sectionlede">Two new chains and no settlement today. The first asks what Nvidia keeping title to its chips does to the neoclouds that borrow against them; the second, a counter-chain, argues the bank bear market arrived just as bank capital was released.</p>
+  <div id="chains"></div>
+</section>
+
+<section>
+  <h2><span class="kicker">Section 5</span>The four markets</h2>
+  <div class="tabbar" id="tabbar">
+    <button class="act" data-t="asia">Asia</button>
+    <button data-t="uk">United Kingdom</button>
+    <button data-t="sa">South Africa</button>
+    <button data-t="usa">United States</button>
+  </div>
+  <div class="tabpane act" id="t-asia"></div>
+  <div class="tabpane" id="t-uk"></div>
+  <div class="tabpane" id="t-sa"></div>
+  <div class="tabpane" id="t-usa"></div>
+</section>
+
+<section>
+  <h2><span class="kicker">Section 6</span>Opportunity Radar</h2>
+  <p class="sectionlede">Four situations worth research time, ranked by the size of the move against the change in the facts behind it. Research ideas only.</p>
+  <div class="radar" id="radar"></div>
+</section>
+
+<section>
+  <h2><span class="kicker">Section 7</span>Desk Lingo</h2>
+  <p class="sectionlede">Two terms a PM would actually use today, drawn from what is in this brief.</p>
+  <div id="lingo"></div>
+  <div class="recap" id="recap"></div>
+</section>
+
+<section>
+  <h2><span class="kicker">Section 8</span>Top three reads</h2>
+  <div id="reads"></div>
+</section>
+
+<section>
+  <h2><span class="kicker">Section 9</span>The next forty-eight hours</h2>
+  <div class="cal" id="cal"></div>
+</section>
+
+<footer id="footer"></footer>
+
+</div>
+<script>
+/* ============ LISTEN PLAYER ============ */
+(function(){
+  const a=document.getElementById('laudio'), box=document.getElementById('listen'),
+        btn=document.getElementById('lbtn'), ip=document.getElementById('lico-play'),
+        iq=document.getElementById('lico-pause'), meta=document.getElementById('lmeta'),
+        bar=document.getElementById('lbar'), fill=document.getElementById('lfill'),
+        spd=document.getElementById('lspeed');
+  const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const speeds=[1,1.25,1.5]; let si=0;
+  a.addEventListener('loadedmetadata',()=>{ box.classList.add('ready'); meta.textContent='Read by Emma · '+fmt(a.duration); });
+  a.addEventListener('error',()=>box.classList.remove('ready'));
+  btn.addEventListener('click',()=>{ a.paused?a.play():a.pause(); });
+  a.addEventListener('play',()=>{ip.style.display='none';iq.style.display='block';});
+  a.addEventListener('pause',()=>{ip.style.display='block';iq.style.display='none';});
+  a.addEventListener('timeupdate',()=>{
+    if(!a.duration)return;
+    fill.style.width=(a.currentTime/a.duration*100)+'%';
+    meta.textContent='Read by Emma · '+fmt(a.currentTime)+' / '+fmt(a.duration);
+  });
+  a.addEventListener('ended',()=>{ip.style.display='block';iq.style.display='none';fill.style.width='0%';meta.textContent='Read by Emma · '+fmt(a.duration);});
+  bar.addEventListener('click',e=>{
+    if(!a.duration)return;
+    const r=bar.getBoundingClientRect();
+    a.currentTime=(e.clientX-r.left)/r.width*a.duration;
+  });
+  spd.addEventListener('click',()=>{ si=(si+1)%speeds.length; a.playbackRate=speeds[si]; spd.innerHTML=speeds[si]+'&times;'; });
+})();
+</script>
+<script>
+/* ============ DASHBOARD DATA ============ */
+const HIST = {"S&P 500": [7720.39, 7580.07, 7541.4, 7568.92, 7688.62, 7353.73, 7376.86, 7549.94, 7520.93, 7619.38, 7592.4, 7561.67, 7416.59, 7340.53, 7323.63, 7175.83, 6910.39, 7237.17, 7201.09, 7182.78, 7297.49, 7344.73, 7404.2, 7401.26, 7405.98, 7297.07, 7222.54, 7257.08, 7258.07, 7046.57], "Nasdaq 100": [29403.0, 28384.85, 27989.82, 28180.26, 28437.17, 26629.81, 26989.99, 27907.63, 27740.79, 28374.25, 28289.19, 27943.74, 27197.15, 27001.79, 27116.26, 26517.05, 25028.98, 26746.1, 26214.17, 26046.9, 26726.39, 27065.43, 27523.77, 27367.55, 27610.99, 26895.39, 26454.18, 26691.38, 26852.44, 25980.12], "FTSE 100": [10729.78, 10761.33, 10638.43, 10829.21, 10782.66, 10673.94, 10782.87, 10751.59, 10835.47, 10863.0, 10902.56, 10881.55, 10690.0, 10551.17, 10452.68, 10346.34, 10480.82, 10467.07, 10426.94, 10609.3, 10698.81, 10695.16, 10785.39, 10924.1, 10926.52, 10976.26, 10976.93, 10951.74, 10978.17, 10877.32], "FTSE 250": [24424.77, 24533.9, 24364.76, 24237.39, 24501.25, 24639.26, 24674.16, 24453.36, 24915.69, 24701.98, 24423.93, 24706.34, 24746.65, 24925.04, 24805.41, 24700.06, 24364.17, 24192.21, 23651.73, 24061.9, 23637.0, 24092.7, 24314.72, 24201.43, 24383.77, 24476.71, 24432.33, 24307.54, 24547.96, 24324.68], "JSE All Share": [110038.7, 107621.67, 109527.8, 109275.3, 113286.18, 112739.38, 115037.93, 114693.44, 113449.53, 112894.87, 112387.86, 111525.58, 110616.44, 106571.7, 106216.49, 104638.77, 106428.34, 106216.57, 104748.25, 106631.52, 108783.31, 108831.18, 109155.8, 109824.01, 109679.27, 109827.36, 110162.85, 110493.49, 111170.0, 109491.16], "JSE Top 40": [101875.93, 99412.34, 101438.67, 101192.33, 105225.9, 104713.98, 107087.6, 106738.05, 105558.44, 104981.31, 104486.62, 103628.96, 102752.15, 98732.67, 98385.12, 96832.98, 98669.34, 98372.69, 96852.23, 98596.15, 100814.64, 100932.62, 101319.09, 102020.3, 101850.0, 101913.75, 102242.46, 102647.55, 103299.41, 101656.32], "Nikkei 225": [63290.11, 63081.86, 61425.0, 62188.63, 61077.9, 57434.77, 58775.5, 60459.58, 61248.59, 60819.36, 61142.35, 59662.02, 58860.43, 59024.28, 59444.21, 56436.65, 58670.0, 58644.63, 57011.62, 57499.16, 58711.11, 60070.75, 60355.85, 60632.73, 61609.9, 59944.73, 59623.36, 60012.33, 59354.99, 59814.04], "Hang Seng": [23294.42, 23377.79, 23525.97, 23919.5, 24796.98, 24482.0, 24449.0, 24557.0, 24315.92, 24008.55, 23637.6, 23753.84, 23508.17, 23294.75, 22841.62, 22410.8, 22383.74, 22219.65, 21966.01, 22344.0, 22694.77, 22928.54, 22800.89, 22663.35, 22536.82, 22272.52, 22351.86, 22552.78, 22443.29, 22424.43], "Shanghai Comp": [3651.43, 3599.02, 3632.31, 3608.1, 3686.17, 3689.91, 3649.18, 3660.79, 3663.72, 3680.64, 3655.83, 3634.35, 3602.57, 3584.58, 3587.83, 3577.62, 3533.8, 3538.55, 3548.37, 3476.47, 3470.0, 3606.49, 3674.49, 3653.22, 3668.2, 3663.4, 3618.69, 3600.62, 3635.07, 3652.71], "KOSPI": [5730.74, 5859.08, 5648.79, 5683.8, 5383.8, 5059.69, 5018.85, 5239.13, 5375.36, 5342.73, 5290.53, 5100.5, 4968.48, 5067.44, 5137.89, 4869.96, 4708.54, 5006.03, 4697.51, 4711.21, 4915.68, 5221.17, 5284.58, 5348.86, 5518.27, 5241.55, 5223.94, 5328.41, 5260.88, 5351.09], "Straits Times": [5415.91, 5397.03, 5398.0, 5396.03, 5376.74, 5303.83, 5203.97, 5268.63, 5296.25, 5179.17, 5258.59, 5289.66, 5282.7, 5231.84, 5134.64, 5109.13, 5054.89, 4991.49, 4975.3, 4958.87, 4974.39, 4995.0, 4988.56, 4998.69, 5016.5, 5020.1, 5008.41, 4942.29, 4906.18, 4909.14], "Nifty 50": [22749.75, 22698.85, 22936.75, 23053.1, 23440.8, 23810.85, 24536.6, 24986.4, 25044.65, 25255.05, 25299.35, 25144.3, 25291.1, 25387.4, 25227.95, 25514.0, 25800.6, 25349.65, 25819.25, 25885.0, 25607.2, 26150.55, 25893.0, 25670.0, 25648.5, 25698.9, 25845.85, 25935.35, 25963.35, 25719.45], "USD/ZAR": [16.6895, 16.6386, 16.6379, 16.4555, 16.4173, 16.5382, 16.4482, 16.3957, 16.5639, 16.715, 16.9635, 16.943, 16.9327, 17.2226, 17.2806, 17.4692, 17.5074, 17.5438, 17.6968, 17.5532, 17.3359, 17.451, 17.3409, 17.4124, 17.3461, 17.4882, 17.396, 17.4229, 17.3988, 17.4205], "GBP/USD": [1.3399, 1.3419, 1.3411, 1.35, 1.3459, 1.3385, 1.3416, 1.3423, 1.3307, 1.3256, 1.3227, 1.3198, 1.3191, 1.3168, 1.3151, 1.3125, 1.3074, 1.3098, 1.306, 1.3104, 1.3122, 1.3048, 1.3056, 1.3019, 1.2982, 1.2949, 1.2986, 1.2991, 1.3047, 1.3013], "GBP/ZAR": [22.362, 22.328, 22.313, 22.215, 22.096, 22.136, 22.067, 22.007, 22.042, 22.157, 22.437, 22.362, 22.336, 22.679, 22.726, 22.928, 22.888, 22.979, 23.112, 23.001, 22.747, 22.771, 22.639, 22.669, 22.519, 22.645, 22.59, 22.634, 22.7, 22.669], "USD/JPY": [157.25, 157.9, 158.29, 158.25, 158.46, 158.33, 157.95, 158.18, 159.23, 159.7, 160.0, 159.6, 159.3, 159.42, 159.97, 158.64, 159.07, 159.07, 159.32, 159.26, 159.54, 159.64, 159.87, 161.36, 160.35, 161.05, 160.43, 160.66, 161.19, 161.2], "USD/CNY": [6.6529, 6.6483, 6.6723, 6.6723, 6.6684, 6.6713, 6.6728, 6.6703, 6.6707, 6.6683, 6.6719, 6.6665, 6.6661, 6.6672, 6.6667, 6.6777, 6.6647, 6.6645, 6.6757, 6.6602, 6.6544, 6.6525, 6.6646, 6.6605, 6.6587, 6.6706, 6.6657, 6.6735, 6.6744, 6.6722], "EUR/USD": [1.1172, 1.1216, 1.1179, 1.1267, 1.1224, 1.1165, 1.1193, 1.1214, 1.1127, 1.1081, 1.1052, 1.1014, 1.0989, 1.0968, 1.0992, 1.099, 1.0939, 1.0963, 1.0935, 1.0975, 1.0957, 1.0894, 1.0907, 1.0856, 1.0827, 1.0801, 1.0865, 1.0846, 1.088, 1.0855], "US 2y yield": [4.71, 4.61, 4.56, 4.59, 4.61, 4.58, 4.46, 4.51, 4.56, 4.73, 4.88, 4.88, 4.83, 4.8, 4.8, 4.76, 4.63, 4.63, 4.63, 4.61, 4.69, 4.74, 4.84, 4.86, 4.86, 4.81, 4.79, 4.83, 4.78, 4.78], "US 10y yield": [5.02, 4.98, 4.94, 4.91, 4.95, 4.9, 4.84, 4.86, 4.88, 4.98, 5.1, 5.15, 5.12, 5.1, 5.07, 5.04, 4.92, 4.92, 4.9, 4.85, 4.94, 4.93, 5.05, 5.08, 5.08, 5.02, 5.01, 5.01, 4.92, 4.93], "US 30y yield": [5.36, 5.32, 5.31, 5.28, 5.32, 5.28, 5.25, 5.26, 5.26, 5.35, 5.43, 5.47, 5.46, 5.46, 5.41, 5.4, 5.31, 5.29, 5.29, 5.24, 5.33, 5.31, 5.41, 5.43, 5.42, 5.37, 5.37, 5.38, 5.31, 5.3], "UK 10y gilt": [5.29, 5.2, 5.248, 5.137, 5.136, 5.156, 5.14, 5.228, 5.222, 5.31, 5.34, 5.35, 5.372, 5.2896, 5.32, 5.24, 5.205, 5.194, 5.139, 5.158, 5.192, 5.171, 5.255, 5.234, 5.263, 5.183, 5.151, 5.132, 5.117, 5.105], "UK 30y gilt": [5.71, 5.63, 5.67, 5.585, 5.595, 5.62, 5.6, 5.66, 5.64, 5.72, 5.79, 5.8, 5.82, 5.74, 5.77, 5.71, 5.665, 5.658, 5.63, 5.617, 5.654, 5.622, 5.71, 5.67, 5.71, 5.62, 5.59, 5.57, 5.57, 5.55], "SA 10y bond": [8.73, 8.675, 8.605, 8.495, 8.42, 8.44, 8.41, 8.505, 8.61, 8.64, 8.68, 8.715, 8.77, 8.855, 8.78, 8.785, 8.79, 8.77, 8.88, 8.83, 8.76, 8.7, 8.74, 8.77, 8.74, 8.75, 8.72, 8.72, 8.72, 8.71], "Japan 10y JGB": [2.84, 2.77, 2.772, 2.82, 2.76, 2.64, 2.68, 2.695, 2.791, 2.807, 2.874, 2.885, 2.867, 2.87, 2.83, 2.785, 2.715, 2.716, 2.65, 2.633, 2.643, 2.649, 2.658, 2.725, 2.792, 2.749, 2.743, 2.685, 2.654, 2.638], "Fed funds": [3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.88, 3.89, 3.89, 3.89, 3.89, 3.89, 3.89, 3.89, 3.89], "BoE Bank Rate": [3.75, 3.75, 3.75, 3.75, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0], "SARB repo": [7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25], "BoJ policy rate": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25], "VIX": [17.2, 19.42, 21.15, 20.83, 16.61, 28.18, 25.64, 19.92, 19.46, 17.49, 18.7, 19.3, 22.91, 25.46, 24.56, 28.44, 35.89, 26.62, 26.36, 28.29, 23.81, 21.96, 19.26, 18.38, 18.46, 21.67, 23.26, 21.83, 20.73, 27.06], "Brent": [113.43, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 96.39, 95.44, 90.44, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 90.18], "Gold": [3875.84, 3956.9, 3931.68, 4060.3, 4087.7, 4070.41, 4140.5, 4032.38, 3987.84, 3876.43, 3881.75, 3856.68, 3849.49, 3725.51, 3626.07, 3535.0, 3634.93, 3556.93, 3588.82, 3567.1, 3644.2, 3627.0, 3607.61, 3660.8, 3733.9, 3763.43, 3750.91, 3770.08, 3797.61, 3727.51], "Silver": [48.9, 50.68, 49.79, 52.26, 51.78, 51.88, 53.4, 51.5, 51.66, 50.02, 48.72, 46.94, 47.34, 45.03, 42.85, 41.19, 43.12, 40.91, 41.4, 41.57, 43.74, 42.975, 43.18, 44.52, 45.56, 46.16, 44.71, 45.09, 46.16, 44.29], "Platinum": [1436.0, 1454.4, 1430.0, 1498.2, 1522.4, 1536.9, 1561.7, 1538.4, 1538.5, 1520.4, 1489.7, 1448.5, 1426.5, 1361.0, 1347.5, 1289.6, 1324.2, 1257.8, 1242.4, 1278.7, 1310.7, 1298.6, 1293.3, 1321.0, 1353.4, 1351.45, 1344.35, 1329.15, 1362.4, 1306.1], "Palladium": [988.0, 968.5, 933.5, 1004.0, 1044.5, 1017.0, 1021.5, 1021.0, 1059.5, 1022.5, 1007.5, 974.0, 976.5, 952.0, 918.5, 893.0, 895.5, 861.0, 833.0, 859.0, 891.5, 887.5, 893.5, 973.5, 953.5, 967.5, 949.25, 934.5, 939.75, 913.25], "Copper": [6.46, 6.54, 6.38, 6.4, 6.25, 6.22, 6.33, 6.22, 6.28, 6.18, 6.08, 6.0, 5.98, 5.66, 5.63, 5.49, 5.635, 5.368, 5.34, 5.35, 5.51, 5.4574, 5.504, 5.592, 5.619, 5.58, 5.47, 5.5, 5.58, 5.48], "Iron ore": [90.71, 90.71, 91.25, 91.03, 91.95, 93.12, 92.7, 92.71, 92.54, 92.15, 91.6, 91.48, 90.91, 90.62, 90.72, 90.86, 90.67, 90.67, 90.67, 90.64, 90.69, 90.71, 91.28, 91.95, 92.58, 92.2, 91.08, 90.91, 91.46, 90.98], "Bitcoin": [78275.0, 76480.0, 77582.0, 80321.0, 75580.0, 74186.0, 74668.0, 73759.0, 74406.0, 71503.0, 68237.0, 65232.0, 64211.0, 63089.0, 61474.0, 58994.0, 61250.0, 59864.0, 60119.0, 60465.0, 59750.0, 58494.0, 60249.0, 59257.0, 53500.0, 50228.0, 47329.0, 46801.0, 50794.0, 47550], "Ethereum": [2289.06, 2245.01, 2285.85, 2418.38, 2220.86, 2119.62, 2115.68, 2064.06, 2091.43, 2015.57, 1937.26, 1821.37, 1786.65, 1767.41, 1743.0, 1618.0, 1740.66, 1680.53, 1682.85, 1692.6, 1665.91, 1635.0, 1677.0, 1660.0, 1604.4, 1551.87, 1450.83, 1423.42, 1503.49, 1471.45]};
+const ROWS = [["Equities"], ["S&P 500", "7,046.57", "-2.91", "Google Finance close 10/12 (FT 7,047 &minus;2.91%); CappNotes Thursday Closing Look did not load", "S&P 500"], ["Nasdaq 100", "25,980.12", "-3.25", "Google Finance close 10/12 (FT 25,980 &minus;3.25%; Bloomberg 25,980.12)", "Nasdaq 100"], ["FTSE 100", "10,877.32", "-0.92", "Google Finance close 10/12 (Share Talk: &lsquo;drops 101 points&rsquo;; FT 10,877 &minus;0.92%); Share Talk report itself not loaded", "FTSE 100"], ["FTSE 250", "24,324.68", "-0.91", "Google Finance close 10/12 (previous close reconciles); Share Talk report not loaded", "FTSE 250"], ["JSE All Share", "109,491.16", "-1.51", "Sharenet Daily 10/12 17:05 close", "JSE All Share"], ["JSE Top 40", "101,656.32", "-1.59", "Sharenet Daily 10/12 17:05 close", "JSE Top 40"], ["Nikkei 225", "59,814.04", "0.77", "Google Finance close 10/12 (Bloomberg 59,814.04 +0.8%; Sharenet). Fri 11/12 close 57,564.61 (&minus;3.76%)", "Nikkei 225"], ["Hang Seng", "22,424.43", "-0.08", "Google Finance close 10/12 (FT 22,424)", "Hang Seng"], ["Shanghai Comp", "3,652.71", "0.49", "Google Finance close 10/12 (Sharenet 3,653.86 at 08:51 SAST)", "Shanghai Comp"], ["KOSPI", "5,351.09", "1.71", "Google Finance close 10/12 (JoongAng: Fri close 5,064.32, &minus;286.77, implies 5,351.09). Fri 11/12 &minus;5.36%", "KOSPI"], ["Straits Times", "4,909.14", "0.06", "TE previous 10/12; single source", "Straits Times"], ["Nifty 50", "25,719.45", "-0.94", "Google Finance close 10/12; single source (alphave not read)", "Nifty 50"], ["Currencies"], ["USD/ZAR", "17.4205", "0.12", "ECB ref 10/12 via Frankfurter, before US CPI (Sharenet 17.5851 at 19:55 SAST)", "USD/ZAR"], ["GBP/USD", "1.3013", "-0.26", "ECB ref 10/12 via Frankfurter (FT 1.2901 at 05:30 11/12)", "GBP/USD"], ["GBP/ZAR", "22.6690", "-0.14", "ECB ref 10/12 via Frankfurter (Sharenet 22.7403)", "GBP/ZAR"], ["USD/JPY", "161.20", "0.01", "ECB ref 10/12 via Frankfurter (FT 161.63 at 05:30 11/12)", "USD/JPY"], ["USD/CNY", "6.6722", "-0.03", "ECB ref 10/12 via Frankfurter", "USD/CNY"], ["EUR/USD", "1.0855", "-0.23", "ECB ref 10/12 via Frankfurter (FT 1.0768 at 05:30 11/12)", "EUR/USD"], ["Rates"], ["US 2-year", "4.78%", "+0.0bp", "US Treasury par yield XML 10/12", "US 2y yield"], ["US 10-year", "4.93%", "+1.0bp", "US Treasury par yield XML 10/12 (FT 4.891 at 05:30 11/12)", "US 10y yield"], ["US 30-year", "5.30%", "-1.0bp", "US Treasury par yield XML 10/12", "US 30y yield"], ["UK 10-year gilt", "5.105%", "-1.2bp", "FT panel implied 10/12 (5.112 +0.007 at 05:30 11/12); TE previous 5.11", "UK 10y gilt"], ["UK 30-year gilt", "5.550%", "-2.0bp", "TE previous 10/12; single source", "UK 30y gilt"], ["SA 10-year", "8.710%", "-1.0bp", "TE previous 10/12; single source", "SA 10y bond"], ["Japan 10-year", "2.638%", "-1.6bp", "FT panel implied 10/12 (2.557 &minus;0.081 at 05:30 11/12); TE previous 2.64", "Japan 10y JGB"], ["Fed funds", "4.00&ndash;4.25%", "+0.0bp", "target range from 10/12 (raised 9/12, unanimous); NY Fed EFFR 3.89% for 9/12, the last print before the new range", "Fed funds"], ["BoE Bank Rate", "4.00%", "+0.0bp", "BoE 5/11 (raised 8-1); next 17/12", "BoE Bank Rate"], ["SARB repo", "7.25%", "+0.0bp", "SARB MPC 19/11 held 4-3", "SARB repo"], ["BoJ policy rate", "1.25%", "+0.0bp", "BoJ 30/10 unchanged; next 17-18/12 (Nikkei Asia reports a hike to 1.5%)", "BoJ policy rate"], ["VIX", "27.06", "30.54", "Google Finance close 10/12 (+6.33); single source (Cboe feed returned a bot check; CappNotes not loaded)", "VIX"], ["Commodities"], ["Brent (Feb)", "90.18", "0.54", "Feb contract 10/12: TE previous 90.18 (FT implied 90.18; Sharenet 90.33 at 19:18 SAST). FT 87.82 at 05:30 11/12", "Brent"], ["Gold", "3,727.51", "-1.85", "Sharenet spot 19:55 SAST 10/12 (FT Comex 3,650.70 &minus;1.92% at 05:30 11/12)", "Gold"], ["Silver", "44.29", "-4.05", "Sharenet spot 19:55 SAST 10/12; single source", "Silver"], ["Platinum", "1,306.10", "-4.13", "Sharenet spot 19:55 SAST 10/12; single source", "Platinum"], ["Palladium", "913.25", "-2.82", "Sharenet spot 19:55 SAST 10/12 (TE previous 911.00)", "Palladium"], ["Copper", "5.480", "-1.79", "TE previous 10/12 (FT implied 5.475)", "Copper"], ["Iron ore", "90.98", "-0.52", "TE 10/12; single source", "Iron ore"], ["Digital assets"], ["Bitcoin", "47,550", "-6.39", "intraday: Sharenet 47,550 19:53 SAST 10/12 (CoinGecko 46,610 at 08:53 UTC 11/12)", "Bitcoin"], ["Ethereum", "1,471.45", "-2.13", "intraday: Sharenet 1,471.45 19:53 SAST 10/12 (CoinGecko 1,442.82 at 08:53 UTC 11/12)", "Ethereum"]];
+
+function sparkHtml(name){
+  const h=HIST[name];
+  if(!h||h.length<6){ const n=h?h.length:0; return '<span class="sparkna">building &middot; day '+n+'/30</span>'; }
+  const w=110,ht=26,pad=3;
+  const mn=Math.min.apply(null,h), mx=Math.max.apply(null,h), rng=(mx-mn)||1;
+  const pts=h.map((v,i)=>{
+    const x=pad+i*(w-2*pad)/(h.length-1);
+    const y=ht-pad-((v-mn)/rng)*(ht-2*pad);
+    return x.toFixed(1)+','+y.toFixed(1);
+  }).join(' ');
+  const up=h[h.length-1]>=h[0];
+  const col=up?'var(--up)':'var(--down)';
+  const last=pts.split(' ').pop().split(',');
+  return '<svg class="spark" viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" aria-hidden="true">'+
+    '<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>'+
+    '<circle cx="'+last[0]+'" cy="'+last[1]+'" r="1.8" fill="'+col+'"/></svg>';
+}
+
+(function(){
+  const b=document.getElementById('dashbody');
+  let html='';
+  ROWS.forEach(r=>{
+    if(r.length===1){ html+='<tr class="grp"><td colspan="5">'+r[0]+'</td></tr>'; return; }
+    const raw=r[2]; let cls='na', txt=raw;
+    if(raw!=='n/a'){
+      const num=parseFloat(raw);
+      cls = num>0?'up':(num<0?'dn':'na');
+      txt = (raw.indexOf('bp')>-1) ? raw : (raw+'%');
+      if(num>0 && txt[0]!=='+') txt='+'+txt;
+      txt = txt.replace('-','−');
+    }
+    html+='<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td>'+
+      '<td class="num"><span class="chg '+cls+'">'+txt+'</span></td>'+
+      '<td>'+sparkHtml(r[4])+'</td>'+
+      '<td class="asof">'+r[3]+'</td></tr>';
+  });
+  b.innerHTML=html;
+})();
+
+
+/* ============ CONNECTIONS ENGINE ============ */
+const CHAINS = [{"t": "Nvidia as landlord: what happens to neoclouds that borrow against their chips", "labs": ["Spark", "Obvious read", "Second order", "Where it lands"], "s": "Huang told a House committee that Nvidia will keep ownership of complete computers supplied to regional cloud providers and track their location and users (Bloomberg, 10 Dec). Nvidia fell 5.46% to $125.57 (Google Finance).", "n": ["Obvious read: an export-control fix that makes Nvidia the gatekeeper of AI computing (Bloomberg).", "Second order: regional neoclouds raise debt against GPUs they own. If Nvidia keeps title, that collateral goes and Nvidia sets the terms. Nscale has already paused an Anthropic site while it waits for an Nvidia credit backstop (Bloomberg).", "Where it lands: non-US neocloud shares and GPU-backed private credit are repriced, and the 31 December marks of credit funds, Channel Islands vehicles included, follow."], "x": "Nebius (NBIS, Amsterdam-based neocloud) against Nvidia (NVDA). Horizon: to 18 December.", "trip": "NBIS vs NVDA, closes Fri 18 Dec. Start 10/12: NBIS $90.23, NVDA $125.57 (Google Finance). NBIS behind by 12 percentage points or more confirms. The line is wide because NBIS fell 9.87% in one session.", "kill": "Behind by less than 12pp, level or ahead on 18 Dec. Ends early if Nvidia exempts European providers or offers financing on its usual terms.", "conf": 1, "weak": "it is not yet clear that Nebius counts as a &lsquo;regional&rsquo; provider, and NBIS trades with the whole AI tape."}, {"t": "Counter-chain: the bank bear market arrives just as bank capital is released", "labs": ["Spark", "Obvious read", "Second order", "Where it lands"], "s": "The KBW Bank Index fell 3% on Thursday to more than 21% below its August high, a bear market (Longbridge; Bloomberg). The same day regulators finalised looser capital rules; three Fed governors dissented (WSJ).", "n": ["Obvious read: more Fed hikes mean credit losses and slower lending, so sell the banks (Bloomberg Intelligence).", "Second order: the rules cut capital requirements for the eight biggest banks by nearly $60bn (Longbridge). That spare capital becomes buybacks, bought at bear-market prices.", "Where it lands: big US banks beat the S&amp;P 500 into year-end. Read-across: UK and SA bank valuations, and funds holding them."], "x": "KBW Nasdaq Bank Index (BKX) against the S&amp;P 500. Horizon: to 18 December.", "trip": "BKX vs S&amp;P 500, closes Fri 18 Dec. Start 10/12: BKX 152.90, S&amp;P 7,046.57 (Google Finance). BKX ahead by 3 percentage points or more confirms.", "kill": "Ahead by less than 3pp, level or behind on 18 Dec. Ends early if a large bank suspends its buyback.", "conf": 1, "weak": "the rules take effect in early 2028, and the flattest 2s10s curve since December 2024, about 13bp, squeezes lending margins (Unbiased Headlines)."}];
+(function(){
+  const box=document.getElementById('chains');
+  const clab=['low','medium','high'];
+  let html='';
+  CHAINS.forEach(c=>{
+    const nodes=[c.s].concat(c.n);
+    let flow='';
+    nodes.forEach((n,i)=>{
+      if(i) flow+='<div class="arrow">&#10230;</div>';
+      const cls=['spk','o1','o2','o3'][i];
+      flow+='<div class="node '+cls+'"><div class="nlab">'+c.labs[i]+'</div>'+n+'</div>';
+    });
+    let dots='';
+    for(let i=0;i<3;i++) dots+='<span class="dot'+(i<c.conf?' f':'')+'"></span>';
+    html+='<div class="chain"><h3>'+c.t+'</h3><div class="flow">'+flow+'</div>'+
+      '<div class="chainmeta">'+
+      '<div><b>Market expression</b>'+c.x+'</div>'+
+      '<div class="trip"><b>Tripwire</b>'+c.trip+'</div>'+
+      '<div><b>Kill line</b>'+c.kill+'</div>'+
+      '<div><b>Confidence</b><span class="conf">'+dots+' '+clab[c.conf-1]+'</span> &mdash; weakest link: '+c.weak+'</div>'+
+      '</div></div>';
+  });
+  box.innerHTML=html;
+})();
+
+
+/* ============ FOUR MARKETS ============ */
+const STORIES = {"asia": [["KOSPI falls 5.36% as foreigners sell for a sixth day", "Seoul Economic Daily, 11 Dec", "https://en.sedaily.com/market/2026/12/11/kospi-plunges-5-percent-to-5060-as-foreigners-dump-25", "A sell-side sidecar paused program selling at 9:07. Foreign net selling is put at 2.48tn won here and 3.14tn by Edaily. <b>So what:</b> Seoul has expanded its $8bn stabilisation fund and says it will intervene (Nikkei Asia)."], ["Three chipmakers made all of the emerging-market index&rsquo;s 2026 return", "FT FirstFT, 11 Dec (no link: newsletter)", "", "TSMC, Samsung and SK Hynix produced the entire return of the $11tn MSCI EM index this year. <b>So what:</b> EM funds are a concentrated AI bet; Friday&rsquo;s fall shows the cost."], ["Asian equities see a third month of foreign outflows", "Reuters, 10 Dec", "https://whtc.com/2026/12/10/asian-equities-see-third-month-of-foreign-outflows-as-investors-reassess-ai-bets/", "Taiwan and Korea lost $42.83bn in November; India drew its largest monthly inflow since at least 2008. <b>So what:</b> the Nifty 50 rose 0.86% on Friday as the KOSPI fell 5.36% (Google Finance)."], ["Hong Kong follows the Fed with a 25bp hike", "Bloomberg Evening Briefing Asia, 10 Dec", "", "HSBC and Standard Chartered raised Hong Kong prime rates for the first time in more than three years. <b>So what:</b> higher funding costs for Hong Kong property and the funds that own it."], ["Bank of Japan set to raise its rate to 1.5%", "Nikkei Asia, 10 Dec (no link: newsletter)", "", "The highest since 1995, with more hikes planned in 2027. <b>So what:</b> the 10-year JGB still fell 8bp to 2.557% this morning (FT); the selloff beat the hike."]], "uk": [["UK economy flat in October", "ONS, via MLQ, 11 Dec", "https://mlq.ai/news/uk-economy-flatlines-in-october-as-services-dip-offsets-construction-and-production-gains/", "GDP 0.0% on the month; services &minus;0.1%, construction +0.7%, production +0.3%; three-month growth 0.6%. <b>So what:</b> weaker growth into the 17 December MPC, where another hike is expected."], ["FTSE 100 drops 101 points on US rate fears", "Share Talk, 10 Dec", "", "It closed at 10,877.32 and was down a further 1.72% at 08:52 GMT today (Google Finance). <b>So what:</b> London is falling less than New York or Tokyo, helped by few AI stocks."], ["Ministers to raise tariffs on Chinese electric cars", "FT FirstFT, 11 Dec (no link: newsletter)", "", "They will also slow the electric-car sales mandate, to join the EU&rsquo;s &lsquo;Made in Europe&rsquo; scheme. <b>So what:</b> it cuts against redirected Chinese cars taking UK share, and helps UK car finance."], ["Gatwick to spend &pound;7bn on a second runway", "Bloomberg Evening Briefing Europe, 10 Dec", "", "Two runways by 2035, spending over 15 years. <b>So what:</b> a long-dated capex pipeline for the infrastructure funds that own UK airports."], ["Sterling slides with the dollar at a 21-month high", "FT panel; WSJ, 10&ndash;11 Dec", "", "$1.2901 at 05:30, from a $1.3013 fix on Thursday (FT; ECB). <b>So what:</b> sterling-reporting funds with dollar assets gain on translation at month-end."]], "sa": [["Metals slide drags JSE miners", "The Sharenet Daily, 10 Dec", "", "All Share &minus;1.51%; Resources &minus;2.95%; Implats &minus;5.28%, Sibanye &minus;5.23%, Harmony &minus;3.65%. Platinum fell 3.61% and silver 5.77%. <b>So what:</b> the AI selloff reaches SA through metals and the rand, not tech stocks."], ["SA offers minerals and up to $31bn of US LNG purchases", "FT FirstFT, 11 Dec (no link: newsletter)", "", "The ambassador&rsquo;s offer, in a letter seen by the FT, seeks to mend ties and win a G20 invitation. <b>So what:</b> see the next story: SA lacks the fuel for its gas power plans."], ["Gas-to-power start delayed by two years", "Business Day, 11 Dec (no link: newsletter)", "", "The deadline moves to 2032 after all four bidders failed to show they could secure fuel. <b>So what:</b> an LNG supply deal with the US would be the missing piece."], ["Retail sales slow to 2.1% a year", "Investec The Pulse, 10 Dec (no link: newsletter)", "", "October sales rose 2.1% a year after a revised 2.5%, and fell 0.1% on the month. Consumer confidence edged up (Business Day). <b>So what:</b> no pressure on SARB to move before January."], ["Ninety One sells a bond fund managers can buy from digital wallets", "Moneyweb, 11 Dec", "", "A tokenised bond with global partners. <b>So what:</b> tokenised fund units are arriving in SA; custody and valuation questions follow for auditors."]], "usa": [["&lsquo;Sell first, ask questions later&rsquo;", "Bloomberg Evening Briefing Americas, 10 Dec", "", "S&amp;P 500 &minus;2.91% to 7,046.57, Nasdaq 100 &minus;3.25%, Dow &minus;3.13%, VIX 27.06 (Google Finance). <b>So what:</b> Warsh says he is not focused on stocks, so the &lsquo;Fed put&rsquo; looks weaker (Bloomberg)."], ["Inflation holds at 3.7%", "FT White House Watch; Bloomberg, 10 Dec", "", "Petrol fell 8.6% in November but is still more than 20% above a year ago; groceries are up 3.1%. <b>So what:</b> not enough to stop the two 2027 hikes the Fed signalled."], ["Big US bank stocks enter a bear market", "Bloomberg, 10 Dec", "https://www.bloomberg.com/news/articles/2026-12-10/big-us-bank-stocks-on-track-for-bear-market-after-cpi-fed-hike", "The KBW Bank Index fell 3%, more than 21% below its August high, as final capital rules eased requirements. <b>So what:</b> see the counter-chain."], ["Nvidia will keep ownership of systems sold to regional clouds", "Bloomberg, 10 Dec", "https://www.bloomberg.com/news/articles/2026-12-10/nvidia-says-it-will-control-where-chips-are-used-keep-ownership", "Huang said chips have been diverted to China. Nvidia fell 5.46% to $125.57 (Google Finance). <b>So what:</b> a chip seller becoming an owner-operator changes its revenue and balance sheet."], ["Shutdown deadline at midnight", "Washington Times, 10 Dec", "https://www.washingtontimes.com/news/2026/dec/10/senate-take-house-passed-stopgap-spending-bill-avert-shutdown/", "The Senate takes up the House stopgap, passed 344-74, funding to 19 March. <b>So what:</b> a lapse would delay US data releases."]]};
+(function(){
+  Object.keys(STORIES).forEach(k=>{
+    let h='';
+    STORIES[k].forEach(s=>{
+      h+='<div class="story"><h4>'+(s[2]?'<a href="'+s[2]+'" target="_blank" rel="noopener">'+s[0]+'</a>':s[0])+'</h4>'+
+         '<div class="src">'+s[1]+'</div><p>'+s[3]+'</p></div>';
+    });
+    document.getElementById('t-'+k).innerHTML=h;
+  });
+  const bar=document.getElementById('tabbar');
+  bar.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    [...bar.children].forEach(x=>x.classList.remove('act'));
+    b.classList.add('act');
+    document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('act'));
+    document.getElementById('t-'+b.dataset.t).classList.add('act');
+  });
+})();
+
+
+/* ============ OPPORTUNITY RADAR ============ */
+const RADAR = [{"h": "Distressed AI data-centre assets", "m": "USA &middot; Asia &middot; infrastructure and private credit &middot; horizon: 3&ndash;12 months &middot; confidence: medium", "p": ["<b>Thesis.</b> Blue Owl shelved a sale of Stack&rsquo;s Asia-Pacific data centres valued at up to $25bn after failing to agree a price, and Nscale paused an Anthropic site in a cash crunch (Bloomberg, 10 Dec). Forced sellers meet patient infrastructure and secondaries capital at lower prices.", "<b>Wrong if:</b> hyperscalers raise 2027 capex guidance. <b>Watch:</b> whether the Stack portfolio returns in pieces."]}, {"h": "Year-end GP-led secondaries", "m": "Global &middot; private equity &middot; horizon: 1&ndash;6 months &middot; confidence: medium", "p": ["<b>Thesis.</b> Pantheon raised $10.1bn for its fifth secondaries programme (Headlines Briefing, 10 Dec); Silver Lake, Kohlberg and Carlyle are lining up continuation deals (FinancialMarkets.com). Lower public marks make year-end pricing harder and the vehicles more common.", "<b>Wrong if:</b> IPO windows reopen in January. <b>Watch:</b> pricing disclosed on any of the year-end deals."]}, {"h": "India as the non-AI emerging market", "m": "Asia &middot; listed equity and flows &middot; horizon: 1&ndash;6 months &middot; confidence: medium", "p": ["<b>Thesis.</b> In November India drew its largest foreign inflow since at least 2008 as Taiwan and Korea lost $42.83bn (Reuters). The Nifty rose 0.86% on Friday as the KOSPI fell 5.36% (Google Finance), and lower oil helps the rupee (Bloomberg).", "<b>Wrong if:</b> Brent returns above $95. <b>Watch:</b> foreign portfolio flows into Indian stocks in December."]}, {"h": "A US&ndash;SA gas deal", "m": "South Africa &middot; energy infrastructure &middot; horizon: 6&ndash;24 months &middot; confidence: low", "p": ["<b>Thesis.</b> SA has offered up to $31bn of US LNG purchases (FT, 11 Dec), and its gas-to-power programme stalled because bidders could not secure fuel (Business Day). An agreed supply would make import terminals and gas plants investable.", "<b>Wrong if:</b> Washington ignores the offer. <b>Watch:</b> whether SA is invited to next week&rsquo;s G20 in Miami."]}];
+(function(){
+  let h='';
+  RADAR.forEach(r=>{
+    h+='<div class="rcard"><h3>'+r.h+'</h3><div class="rmeta">'+r.m+'</div>';
+    r.p.forEach(p=>h+='<p>'+p+'</p>');
+    h+='</div>';
+  });
+  document.getElementById('radar').innerHTML=h;
+})();
+
+
+/* ============ DESK LINGO ============ */
+const LINGO = [{"t": "Sidecar", "d": "Korea&rsquo;s five-minute pause on program selling, triggered when KOSPI 200 futures fall 5% for a minute.", "s": "&ldquo;Seoul hit the sidecar seven minutes in, and the program desks still sold three trillion won by the close.&rdquo;", "w": "a sidecar pauses only the machines; it does not stop people selling, so do not read it as a floor."}, {"t": "Dash for cash", "d": "Selling whatever is liquid, havens included, to meet margin calls or redemptions.", "s": "&ldquo;Gold down three, silver down six, bitcoin down six on a risk-off day. That&rsquo;s a dash for cash, not a verdict on gold.&rdquo;", "w": "haven assets can fall in a crash; collateral and liquidity buffers should not assume they will not."}];
+const RECAP = "<b>Recap: Thursday&rsquo;s two.</b> <i>Bull flattener</i>: it continued, with the 10-year at 4.891% this morning (FT) and the 2s10s at about 13bp, its flattest since December 2024. <i>Buyback window</i>: Micron gave back 3.97% to $709.77 on Thursday (Google Finance).";
+(function(){
+  let h='';
+  LINGO.forEach(l=>{
+    h+='<div class="lcard"><h3>'+l.t+'</h3><div class="def">'+l.d+'</div>'+
+       '<div class="desk">On the desk: '+l.s+'</div>'+
+       '<div class="why">Why it matters to you: '+l.w+'</div></div>';
+  });
+  document.getElementById('lingo').innerHTML=h;
+  document.getElementById('recap').innerHTML=RECAP;
+})();
+
+
+/* ============ TOP THREE READS ============ */
+const READS = [["Nvidia says it will control where chips are used and keep ownership", "Bloomberg, 10 December", "https://www.bloomberg.com/news/articles/2026-12-10/nvidia-says-it-will-control-where-chips-are-used-keep-ownership", "Why it matters to you: a seller keeping title raises lessor and revenue-recognition questions you will meet at AI-infrastructure clients."], ["Asian equities see a third month of foreign outflows as investors reassess AI bets", "Reuters, 10 December", "https://whtc.com/2026/12/10/asian-equities-see-third-month-of-foreign-outflows-as-investors-reassess-ai-bets/", "Why it matters to you: the fund-flow data behind Friday&rsquo;s KOSPI fall, and where the money is going."], ["China&rsquo;s luxury boom is over", "FT, first in a series, 10 December (no link: newsletter)", "", "Why it matters to you: Western luxury brands are closing China stores; Richemont is a JSE heavyweight."]];
+(function(){
+  let h='';
+  READS.forEach((r,i)=>{
+    h+='<div class="read"><h4>'+(r[2]?'<a href="'+r[2]+'" target="_blank" rel="noopener">'+(i+1)+'. '+r[0]+'</a>':(i+1)+'. '+r[0])+'</h4>'+
+       '<div class="src" style="color:var(--muted);font-size:12px">'+r[1]+'</div><p>'+r[3]+'</p></div>';
+  });
+  document.getElementById('reads').innerHTML=h;
+})();
+
+
+/* ============ CALENDAR ============ */
+const CAL = [["Today, Fri 11 Dec", "UK October GDP was published at 07:00 (flat). IEA monthly oil report; French inflation. <b>US federal funding runs out at 23:59 New York time</b>; the Senate votes on the House stopgap."], ["Sat 12 Dec", "Bitcoin difficulty retarget estimated about 04:41 GMT, at &minus;6.46% (mempool.space)."], ["Next week", "G20 in Miami, with a Trump&ndash;Xi meeting expected; Trump says the US&ndash;China trade truce will be extended (FT). Thu 17 Dec: Bank of England decision; Micron results. Bank of Japan 17&ndash;18 Dec, a hike to 1.5% reported (Nikkei Asia)."]];
+(function(){
+  let h='';
+  CAL.forEach(c=>{ h+='<div class="crow"><div class="cwhen">'+c[0]+'</div><p>'+c[1]+'</p></div>'; });
+  document.getElementById('cal').innerHTML=h;
+})();
+
+
+/* ============ FOOTER ============ */
+document.getElementById('footer').innerHTML = '<p><b>No restricted list is in force.</b> These are research ideas, not recommendations. Opinion items are tagged (opinion).</p>';
+</script>
+</body>
+</html>
